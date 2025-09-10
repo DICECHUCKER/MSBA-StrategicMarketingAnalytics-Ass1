@@ -1,0 +1,55 @@
+---
+title: "Assignment 1"
+author: "Willl Salvi"
+date: "2024-06-01"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Libraries
+```{r}
+
+library(conjoint)
+library(dplyr)
+library(readxl)
+library(fastDummies)
+library(caret)
+library(corrplot)
+
+```
+
+## Read the data
+```{r}
+
+cars <- read_xlsx("self_driving_car_dataset.xlsx")
+levels <- read.csv("levels.csv")
+
+```
+
+#Check attributes in the dataset
+```{r}
+
+str(cars)
+head(cars)
+levels
+
+```
+```{r}
+
+factor.cols = c('Safety Features', 'Autonomy Level', 'Connectivity', 'Energy Efficiency', 'Comfort and Luxury')
+cars.fa = cars
+cars.fa[factor.cols] = lapply(cars[factor.cols], factor)
+summary(cars.fa)
+
+cars.dummy = dummy_cols(cars.fa, select_columns = factor.cols, 
+                        remove_selected_columns = T,
+                        remove_first_dummy = T)
+
+corrplot(cor(cars.dummy), order = 'hclust')
+```
+
+
+
